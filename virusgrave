@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Fake Virus</title>
+
+<style>
+html, body {
+    margin:0;
+    padding:0;
+    width:100%;
+    height:100%;
+    background:black;
+    overflow:hidden;
+    font-family:monospace;
+}
+
+#start {
+    position:fixed;
+    inset:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:black;
+    color:white;
+    font-size:32px;
+    cursor:pointer;
+    z-index:10;
+}
+
+#screen {
+    color:#00FF00;
+    font-size:20px;
+    padding:20px;
+    white-space:pre-line;
+}
+
+#shutdown {
+    position:fixed;
+    inset:0;
+    background:black;
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:50px;
+    opacity:0;
+    transition:opacity 2s;
+}
+</style>
+</head>
+
+<body>
+
+<div id="start">CLIQUE POUR DÉMARRER LE SYSTÈME</div>
+<div id="screen"></div>
+<div id="shutdown">ARRÊT DU SYSTÈME...</div>
+
+<script>
+const lines = [
+    "[BOOT] Initialisation du noyau...",
+    "[SYSTEM] Accès ROOT obtenu",
+    "[SCAN] Analyse des partitions...",
+    "   C:/ OK",
+    "   Users/ OK",
+    "   Boot/ ⚠ ANOMALIE",
+    "[ALERTE] Processus non autorisé détecté",
+    "[INJECTION] Upload vers le noyau...",
+    "[CORRUPTION] 12%",
+    "[CORRUPTION] 38%",
+    "[CORRUPTION] 77%",
+    "[CORRUPTION] 100%",
+    "",
+    "[ERREUR CRITIQUE] Kernel instable",
+    "[PANIC] EXTINCTION D’URGENCE…"
+];
+
+let index = 0;
+
+function typeLines() {
+    if (index < lines.length) {
+        document.getElementById("screen").innerHTML += lines[index] + "\n";
+        index++;
+        setTimeout(typeLines, 150);
+    } else {
+        setTimeout(() => {
+            document.getElementById("shutdown").style.opacity = 1;
+        }, 1000);
+    }
+}
+
+document.getElementById("start").onclick = async () => {
+    // FULLSCREEN
+    const el = document.documentElement;
+    if (el.requestFullscreen) await el.requestFullscreen();
+
+    document.getElementById("start").style.display = "none";
+    setTimeout(typeLines, 300);
+};
+</script>
+
+</body>
+</html>
